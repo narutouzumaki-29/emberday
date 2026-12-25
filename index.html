@@ -7,12 +7,14 @@
   <meta name="theme-color" content="#16a34a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="EmberDay" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" href="/icon-512.png" />
-  <link rel="apple-touch-icon" href="/icon-512.png" />
-  <meta name="description" content="EmberDay is a gamified daily habit tracker with Duolingo-style streaks, monthly streak calendar, XP quests, reward shop, and playable mini-games." />
-  <title>EmberDay — Daily Habit & Streak Tracker</title>
+  <meta name="apple-mobile-web-app-title" content="Ignitly" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <meta name="copyright" content="© 2026 Ignitly. All rights reserved." />
+  <meta name="author" content="Ignitly" />
+  <meta name="description" content="Ignitly is a gamified daily habit tracker with Duolingo-style streaks, monthly streak calendar, XP quests, reward shop, and playable mini-games." />
+  <title>Ignitly — Daily Habit & Streak Tracker</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -441,7 +443,7 @@
     }
 
     /* =========================================
-       VIEW 4: Main EmberDay Dashboard
+       VIEW 4: Main Ignitly Dashboard
        ========================================= */
     .dashboard-shell {
       max-width: 620px;
@@ -2469,6 +2471,118 @@
       max-width: min(92vw, 500px);
     }
 
+
+    /* =========================================
+       V5: WELCOME CHARACTER GUIDE & 24 ANIME ROSTER
+       ========================================= */
+    .guide-fab {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      border: 1.5px solid var(--brand);
+      color: var(--brand-dark);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .guide-fab:hover { filter: brightness(0.97); transform: translateY(-1px); }
+
+    .tour-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9950;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: springCardIn 0.24s ease both;
+    }
+    .tour-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border: 2.5px solid var(--brand);
+      border-radius: 24px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.3);
+      text-align: center;
+      position: relative;
+    }
+    .tour-avatar-wrap {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 10px;
+      border-radius: 22px;
+      border: 3px solid var(--brand);
+      background: var(--brand-soft);
+      padding: 4px;
+      box-shadow: 0 8px 18px rgba(88, 204, 2, 0.22);
+      animation: floatY 2.8s ease-in-out infinite;
+    }
+    .tour-avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tour-speaker-name {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-dark);
+      margin-bottom: 6px;
+    }
+    .tour-bubble {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .tour-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tour-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .tour-dot.active {
+      width: 22px;
+      background: var(--brand);
+    }
+    .tour-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .chibi-picker-row {
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
   </style>
 </head>
 <body data-theme="emerald">
@@ -2480,9 +2594,9 @@
     <nav class="top-nav">
       <div class="brand-logo">
         <span class="brand-icon">🔥</span>
-        <span>EmberDay</span>
+        <span>Ignitly</span>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;"><button id="introBgModeBtn" type="button" class="bg-pill-btn" title="Switch interactive background">🔥 Sparks</button><button id="navLoginBtn" type="button" class="btn btn-ghost">Log In</button></div>
+      <div style="display:flex; align-items:center; gap:8px;"><button id="openTourIntroBtn" type="button" class="guide-fab" title="Meet Ignitly guide">💬 Guide</button><button id="introBgModeBtn" type="button" class="bg-pill-btn" title="Switch interactive background">🔥 Sparks</button><button id="navLoginBtn" type="button" class="btn btn-ghost">Log In</button></div>
     </nav>
 
     <div class="hero">
@@ -2506,7 +2620,7 @@
 
       <div class="hero-copy">
         <h1>Turn small daily sparks into unstoppable streaks.</h1>
-        <p>EmberDay makes building habits feel like a game. Schedule daily goals, complete quests, climb leagues, and celebrate every perfect day.</p>
+        <p>Ignitly makes building habits feel like a game. Schedule daily goals, complete quests, climb leagues, and celebrate every perfect day.</p>
         <div class="hero-actions">
           <button id="heroGetStartedBtn" type="button" class="btn btn-primary">GET STARTED</button>
           <button id="heroLoginBtn" type="button" class="btn btn-secondary">I ALREADY HAVE AN ACCOUNT</button>
@@ -2532,6 +2646,10 @@
         <p>Spend earned XP on Streak Freezes and custom themes — including Midnight Neon dark mode.</p>
       </div>
     </div>
+
+    <footer style="text-align:center; padding: 24px 12px 8px; font-size: 0.78rem; color: var(--muted); font-weight: 600;">
+      © 2026 Ignitly. All rights reserved.
+    </footer>
   </section>
 
   <!-- =========================================
@@ -2542,7 +2660,7 @@
       <div class="auth-header">
         <div class="brand-logo" style="justify-content: center;">
           <span class="brand-icon">🔥</span>
-          <span>EmberDay</span>
+          <span>Ignitly</span>
         </div>
         <h2>Create your profile</h2>
         <p>Start your first streak in seconds.</p>
@@ -2584,7 +2702,7 @@
       <div class="auth-header">
         <div class="brand-logo" style="justify-content: center;">
           <span class="brand-icon">🔥</span>
-          <span>EmberDay</span>
+          <span>Ignitly</span>
         </div>
         <h2>Welcome back!</h2>
         <p>Log in to keep your streak alive.</p>
@@ -2605,7 +2723,7 @@
       </form>
 
       <div class="auth-footer">
-        New to EmberDay? <button id="goToSignupBtn" type="button" class="auth-link">Sign up</button>
+        New to Ignitly? <button id="goToSignupBtn" type="button" class="auth-link">Sign up</button>
         <div style="margin-top: 8px;">
           <button id="loginBackBtn" type="button" class="auth-link" style="color: var(--muted);">← Back to intro</button>
         </div>
@@ -2614,16 +2732,16 @@
   </section>
 
   <!-- =========================================
-       VIEW 4: Main EmberDay Dashboard
+       VIEW 4: Main Ignitly Dashboard
        ========================================= -->
   <main id="dashboardView" class="dashboard-shell hidden">
     <nav class="dash-navbar">
       <div class="brand-logo" style="font-size: 1.15rem;">
         <span class="brand-icon" style="width: 30px; height: 30px; font-size: 1rem;">🔥</span>
-        <span>EmberDay</span>
+        <span>Ignitly</span>
       </div>
       <div class="user-controls">
-        <button id="dashBgModeBtn" type="button" class="bg-pill-btn" title="Switch interactive background">🔥 Sparks</button>
+        <button id="openTourDashBtn" type="button" class="guide-fab" title="App guide">💬 Guide</button><button id="dashBgModeBtn" type="button" class="bg-pill-btn" title="Switch interactive background">🔥 Sparks</button>
         <button id="soundToggleBtn" type="button" class="icon-btn" title="Toggle sound effects" aria-label="Toggle sound">🔊</button>
         <button id="editUserNameBtn" type="button" class="user-chip" title="Tap to change your player name">
           <span id="userAvatar" class="user-avatar">A</span>
@@ -2867,7 +2985,7 @@
     <section id="tabGamesPanel" class="card hidden">
       <div class="header-top">
         <h2 class="calendar-title">🎮 XP Mini-Games</h2>
-        <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Play &amp; earn real EmberDay XP</span>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Play &amp; earn real Ignitly XP</span>
       </div>
 
       <div class="game-pills">
@@ -2898,7 +3016,7 @@
         <div id="chessCoachWrap" class="coach-bubble-wrap">
           <div id="chessCoachAvatar" class="coach-avatar">🔥</div>
           <div id="chessCoachSpeech" class="coach-speech">
-            <div class="coach-name">EmberBot</div>
+            <div id="chessCoachName" class="coach-name">Naruto</div>
             <div id="chessCoachText" class="coach-text">Ready to play? Make your opening move!</div>
           </div>
         </div>
@@ -2942,6 +3060,10 @@
         <div id="memoryGrid" class="memory-grid"></div>
       </div>
     </section>
+
+    <footer style="text-align:center; padding: 24px 12px 8px; font-size: 0.78rem; color: var(--muted); font-weight: 600;">
+      © 2026 Ignitly. All rights reserved.
+    </footer>
   </main>
 
 
@@ -2960,13 +3082,31 @@
     </div>
   </div>
 
+
+  <!-- Character App Guide / Welcome Tour Modal -->
+  <div id="tourModal" class="tour-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tourSpeakerName">
+    <div class="tour-card">
+      <div id="tourAvatarWrap" class="tour-avatar-wrap"></div>
+      <div id="tourSpeakerName" class="tour-speaker-name">Naruto</div>
+      <div id="tourBubble" class="tour-bubble">Loading...</div>
+      <div id="tourDots" class="tour-dots"></div>
+      <div class="tour-actions">
+        <button id="tourSkipBtn" type="button" class="btn btn-ghost" style="padding:9px 12px; font-size:0.82rem;">Skip</button>
+        <div style="display:flex; gap:8px;">
+          <button id="tourPrevBtn" type="button" class="btn btn-secondary" style="padding:9px 14px; font-size:0.82rem; box-shadow:none;">← Back</button>
+          <button id="tourNextBtn" type="button" class="btn btn-primary" style="padding:9px 16px; font-size:0.82rem;">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="xpToast" class="xp-toast" aria-live="polite"></div>
 
   <!-- =========================================
-       JavaScript: Expanded EmberDay Engine
+       JavaScript: Expanded Ignitly Engine
        ========================================= -->
   <script>
-    const DB_KEY = "emberday_pro_db_v2";
+    const DB_KEY = "ignitly_pro_db_v1";
     const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
     const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -3276,7 +3416,7 @@
       saveDB();
       signupForm.reset();
       showView("dashboard");
-      showToast(`👋 Welcome to EmberDay, ${name}!`);
+      showToast(`👋 Welcome to Ignitly, ${name}!`);
     });
 
     loginForm.addEventListener("submit", (e) => {
@@ -3300,7 +3440,7 @@
     });
 
     function startDemoAccount() {
-      const demoEmail = "demo@emberday.app";
+      const demoEmail = "demo@ignitly.app";
       if (!db.users[demoEmail]) {
         db.users[demoEmail] = {
           name: "Demo",
@@ -3977,7 +4117,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `emberday-backup-${todayKey}.json`;
+      a.download = `ignitly-backup-${todayKey}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -4624,7 +4764,7 @@
 
     let bgModeIndex = 0;
     try {
-      const savedIdx = Number(localStorage.getItem("emberday_bg_mode_idx"));
+      const savedIdx = Number(localStorage.getItem("ignitly_bg_mode_idx"));
       if (!Number.isNaN(savedIdx) && savedIdx >= 0 && savedIdx < BG_MODES.length) {
         bgModeIndex = savedIdx;
       }
@@ -4645,7 +4785,7 @@
 
     function cycleBgMode() {
       bgModeIndex = (bgModeIndex + 1) % BG_MODES.length;
-      try { localStorage.setItem("emberday_bg_mode_idx", String(bgModeIndex)); } catch (e) {}
+      try { localStorage.setItem("ignitly_bg_mode_idx", String(bgModeIndex)); } catch (e) {}
       syncBgButtons();
     }
 
@@ -4987,7 +5127,7 @@
         const user = getCurrentUser();
         const streak = user ? getOverallStreak(user.data) : 1;
         const xp = user ? user.data.xp : 0;
-        const msg = `🔥 I just hit a ${streak}-day streak on EmberDay (${xp} XP)! Can you keep a streak alive and beat EmberBot in Chess? Try it free: https://clinquant-gumption-179a7b.netlify.app/`;
+        const msg = `🔥 I just hit a ${streak}-day streak on Ignitly (${xp} XP)! Can you keep a streak alive and beat EmberBot in Chess? Try it free: https://clinquant-gumption-179a7b.netlify.app/`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
       });
     }
@@ -5557,11 +5697,196 @@
     setChibiCoachMsg("chess", "start", "neutral");
     setChibiCoachMsg("ttt", "start", "neutral");
 
+    // =========================================
+    // V5: 24 ANIME CHARACTERS (15 NARUTO + 9 FAMOUS ANIME)
+    //     + VARIED NON-REPEATING CHESS OPPONENT MESSAGES
+    //     + CHARACTER WELCOME TOUR
+    // =========================================
+    function makeChibiSvg(bg, hair, hairStyle, skin, eyeColor, outfit, extra = "") {
+      const hairs = {
+        spiky: `<path d="M12 29 L16 11 L24 20 L32 7 L40 20 L48 11 L52 29 L48 35 L16 35 Z" fill="${hair}"/>`,
+        wild: `<path d="M10 30 L14 14 L22 19 L27 7 L34 15 L41 6 L46 18 L54 14 L52 33 L12 33 Z" fill="${hair}"/>`,
+        bob: `<path d="M13 34 Q13 9 32 9 Q51 9 51 34 L51 43 L44 38 L44 26 Q32 21 20 26 L20 38 L13 43 Z" fill="${hair}"/>`,
+        long: `<path d="M12 36 Q12 8 32 8 Q52 8 52 36 L54 52 L44 48 L44 26 Q32 20 20 26 L20 48 L10 52 Z" fill="${hair}"/>`,
+        short: `<path d="M15 31 Q15 11 32 11 Q49 11 49 31 L46 34 L43 26 Q32 22 21 26 L18 34 Z" fill="${hair}"/>`,
+        ponytail: `<path d="M15 30 Q15 10 32 10 Q49 10 49 30 L45 34 L42 25 Q32 21 22 25 L19 34 Z" fill="${hair}"/><path d="M24 12 L18 4 L30 9 Z" fill="${hair}"/>`,
+        hat: `<path d="M15 31 Q15 12 32 12 Q49 12 49 31 Z" fill="${hair}"/><ellipse cx="32" cy="19" rx="23" ry="6" fill="#f59e0b"/><path d="M19 19 Q32 7 45 19 Z" fill="#fbbf24"/><rect x="19" y="16" width="26" height="3.5" fill="#dc2626"/>`
+      };
+      return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="${bg}"/>${hairs[hairStyle] || hairs.spiky}<circle cx="32" cy="40" r="14" fill="${skin}"/><circle cx="26" cy="39" r="2.6" fill="${eyeColor}"/><circle cx="38" cy="39" r="2.6" fill="${eyeColor}"/><circle cx="26.8" cy="38.2" r="0.9" fill="#fff"/><circle cx="38.8" cy="38.2" r="0.9" fill="#fff"/><path d="M27.5 46 Q32 50 36.5 46" stroke="#334155" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M19 56 Q32 50 45 56 L47 62 L17 62 Z" fill="${outfit}"/>${extra}</svg>`;
+    }
+
+    const EXTRA_ROSTER = [
+      // --- 11 More Naruto / Boruto Characters (total 15 with Naruto, Sasuke, Sakura, Kakashi) ---
+      { id: "itachi", name: "Itachi", tag: "Naruto", svg: makeChibiSvg("#fef2f2", "#0f172a", "ponytail", "#fef3c7", "#ef4444", "#111827", `<path d="M23 43 v2 M41 43 v2" stroke="#475569" stroke-width="1.4"/>`), lines: { start: ["You are already under my genjutsu, {name}."], good: ["Calm and sharp. Interesting, {name}."], check: ["Check. You see through illusions well."], capture: ["A calculated sacrifice? Or a mistake?"], bad: ["Your focus slipped, {name}."], warn: ["Think deeper, {name}."], aiMove: ["Caught you! You didn't see that coming.", "Already two moves ahead, {name}.", "Just as the Sharingan predicted.", "Check the whole board, {name}."], win: ["Forgive me… you truly surpassed me, {name}."], lose: ["It was over before it began, {name}."], draw: ["A peaceful draw. Well played."] } },
+      { id: "minato", name: "Minato", tag: "Naruto", svg: makeChibiSvg("#fefce8", "#facc15", "spiky", "#fde68a", "#0ea5e9", "#ffffff", `<path d="M22 56 L32 51 L42 56" stroke="#ef4444" stroke-width="2" fill="none"/>`), lines: { start: ["Let's have a fast, fun match, {name}!"], good: ["Yellow Flash speed! Great move, {name}!"], check: ["WHOA, check! Quick thinking!"], capture: ["Clean strike, {name}!"], bad: ["Careful, that spot is wide open!"], warn: ["Nice try, watch my next flash!"], aiMove: ["Flash! Caught you off guard, {name}!", "Gotcha! That was quick!", "Right where I teleported my piece!", "Your move, {name} — keep up!"], win: ["You're faster than the Fourth Hokage! 🏆"], lose: ["Got you in a flash! Rematch, {name}?"], draw: ["A speedy draw!"] } },
+      { id: "hinata", name: "Hinata", tag: "Naruto", svg: makeChibiSvg("#f5f3ff", "#1e1b4b", "long", "#fef3c7", "#c4b5fd", "#4c1d95"), lines: { start: ["I-I'll do my best, {name}!"], good: ["Oh! That's a really nice move, {name}!"], check: ["Eep! Check! You're so strong!"], capture: ["Whoa, you got my piece!"], bad: ["Um, {name}, be careful of that piece!"], warn: ["I believe in you — keep thinking!"], aiMove: ["I-I saw an opening with my Byakugan!", "Gotcha, {name}… sorry!", "Let me try this move!", "Aha! I caught that spot!"], win: ["Amazing job, {name}! You won! 🏆"], lose: ["Yay! I won this time! Good game, {name}!"], draw: ["A tie! That was really fun!"] } },
+      { id: "shikamaru", name: "Shikamaru", tag: "Naruto", svg: makeChibiSvg("#f0fdf4", "#1e293b", "ponytail", "#fde68a", "#334155", "#166534"), lines: { start: ["What a drag… alright {name}, let's play."], good: ["Okay, okay, you're actually using your brain."], check: ["Check? Ugh, now I have to think."], capture: ["Nice. Didn't think you'd spot that."], bad: ["That was a drag of a mistake, {name}."], warn: ["Too simple. I see 10 moves ahead."], aiMove: ["Caught you. All part of the plan.", "Checkmate's getting closer, {name}.", "Just like shogi — gotcha!", "What a drag, I had to take that square."], win: ["You beat me. Respect, {name}. 🏆"], lose: ["Too easy… what a drag."], draw: ["A draw? Fine by me."] } },
+      { id: "gaara", name: "Gaara", tag: "Naruto", svg: makeChibiSvg("#fff7ed", "#dc2626", "short", "#fef3c7", "#14b8a6", "#7f1d1d"), lines: { start: ["The sand is ready. Make your move, {name}."], good: ["Your defense is solid, {name}."], check: ["My absolute defense was pierced… check."], capture: ["Sharp strike."], bad: ["A crack in your wall, {name}."], warn: ["Steady yourself."], aiMove: ["Caught you in the sand, {name}!", "No escape from that square.", "My defense holds — your turn.", "Gotcha! The sand never misses."], win: ["You have true strength, {name}. 🏆"], lose: ["The sand prevailed. Try again."], draw: ["Balance between us. A draw."] } },
+      { id: "jiraiya", name: "Jiraiya", tag: "Naruto", svg: makeChibiSvg("#fef2f2", "#e2e8f0", "wild", "#fde68a", "#0f172a", "#158034", `<path d="M26 42 v5 M38 42 v5" stroke="#dc2626" stroke-width="1.8"/>`), lines: { start: ["Haha! The Toad Sage is ready for you, {name}!"], good: ["Now THAT'S research material! Great move!"], check: ["WHOA, check! You're a natural!"], capture: ["Ouch! Right in the pride!"], bad: ["Whoa there, youngster! Watch that piece!"], warn: ["Not bad, not great — watch the master!"], aiMove: ["Haha! Caught you, {name}!", "Gotcha! Old sage tricks still work!", "Boom! Did you see that move?", "Your turn, apprentice!"], win: ["You surpassed the Toad Sage! 🏆"], lose: ["Haha! Experience wins again!"], draw: ["A legendary draw!"] } },
+      { id: "madara", name: "Madara", tag: "Naruto", svg: makeChibiSvg("#fef2f2", "#0f172a", "wild", "#fef3c7", "#ef4444", "#991b1b"), lines: { start: ["Dance for me, {name}. Let's see your power."], good: ["Not bad! You might actually entertain me."], check: ["Check? A worthy strike!"], capture: ["Hmph, you took a piece."], bad: ["Weak! Is that all you have?"], warn: ["You hesitate, {name}."], aiMove: ["Caught you! Do you want clones too?", "Wake up to reality — gotcha!", "Pathetic defense, {name}.", "Now it's my board!"], win: ["You are the strongest I have faced, {name}! 🏆"], lose: ["As expected. No one equals Madara."], draw: ["A rare stalemate."] } },
+      { id: "obito", name: "Obito", tag: "Naruto", svg: makeChibiSvg("#fff7ed", "#0f172a", "spiky", "#fde68a", "#ef4444", "#334155"), lines: { start: ["Let's see what you've got, {name}."], good: ["Nice move! Keeping up!"], check: ["Check? Slippery move!"], capture: ["Hey, I didn't Kamui in time!"], bad: ["Wide open, {name}!"], warn: ["Interesting… watch this."], aiMove: ["Phased right through! Caught you!", "Gotcha! Didn't see me there, huh?", "Your turn, {name} — stay sharp!", "Sneaky move incoming!"], win: ["Okay, you beat me fair and square! 🏆"], lose: ["Caught you slipping! Rematch?"], draw: ["A draw!"] } },
+      { id: "boruto", name: "Boruto", tag: "Boruto", svg: makeChibiSvg("#fefce8", "#facc15", "spiky", "#fde68a", "#0ea5e9", "#1e293b", `<path d="M22 43 h4 M38 43 h4" stroke="#b45309" stroke-width="1.3"/>`), lines: { start: ["Let's go, {name}! Watch this!"], good: ["Whoa, sick move, {name}!"], check: ["CHECK?! No way!"], capture: ["Hey! My piece!"], bad: ["Haha! Caught you sleeping!"], warn: ["My turn — watch closely!"], aiMove: ["Gotcha! Vanishing move!", "Caught you, {name}!", "Haha, didn't expect that, right?", "Your move! Don't blink!"], win: ["Okay, you're awesome, {name}! 🏆"], lose: ["Yes! I win! Dattebasa!"], draw: ["A tie! Rematch?"] } },
+      { id: "shisui", name: "Shisui", tag: "Naruto", svg: makeChibiSvg("#ecfdf5", "#0f172a", "short", "#fde68a", "#111827", "#14532d"), lines: { start: ["Ready for a sharp match, {name}?"], good: ["Clean and smart move, {name}."], check: ["Nice check! Fast eyes."], capture: ["Well spotted!"], bad: ["Careful, {name}, I see a tactic."], warn: ["Stay focused."], aiMove: ["Teleported right there — caught you!", "Gotcha! Too fast for the eye.", "Smooth move, your turn {name}!", "Stay sharp on the flanks!"], win: ["Brilliant win, {name}! 🏆"], lose: ["Good game! Want another round?"], draw: ["Even match!"] } },
+      { id: "rocklee", name: "Rock Lee", tag: "Naruto", svg: makeChibiSvg("#f0fdf4", "#0f172a", "bob", "#fde68a", "#0f172a", "#16a34a"), lines: { start: ["The Power of Youth! Let's play, {name}!"], good: ["Dynamic Entry! Awesome move!"], check: ["WHOA, check! Such youthful spirit!"], capture: ["Strong kick — I mean capture!"], bad: ["Don't drop your guard, {name}!"], warn: ["Keep pushing forward!"], aiMove: ["Youthful strike! Caught you!", "Gotcha! 100% effort!", "Opening the gates — your turn!", "Ha! Fast as lightning!"], win: ["You are truly magnificent, {name}! 🏆"], lose: ["500 push-ups and a rematch!"], draw: ["A tie of pure passion!"] } },
+      // --- 9 Other Famous Anime Characters ---
+      { id: "luffy", name: "Luffy", tag: "One Piece", svg: makeChibiSvg("#fef2f2", "#0f172a", "hat", "#fde68a", "#0f172a", "#dc2626"), lines: { start: ["Shishishi! I'm Luffy! Let's play, {name}!"], good: ["Sugoi! Awesome move, {name}!"], check: ["WHOA, check! My King!"], capture: ["Hey! Give that piece back!"], bad: ["Haha! Gum-Gum mistake!"], warn: ["Hmm, I'm hungry… my turn!"], aiMove: ["Caught you! Gum-Gum move!", "Shishishi! Gotcha, {name}!", "Boom! Didn't see that one!", "Your turn, nakama!"], win: ["You're King of the Chessboard, {name}! 🏆"], lose: ["Shishishi! I win! Rematch?"], draw: ["Tie! Let's eat meat!"] } },
+      { id: "zoro", name: "Zoro", tag: "One Piece", svg: makeChibiSvg("#f0fdf4", "#16a34a", "wild", "#fde68a", "#0f172a", "#14532d"), lines: { start: ["Hmph. Ready to slice through, {name}?"], good: ["Not bad. Sharp move."], check: ["Check? Tch, I missed that lane."], capture: ["Clean cut."], bad: ["Left yourself open, {name}."], warn: ["Which way was my King again…?"], aiMove: ["Gotcha! Three-sword style move!", "Caught you off guard, {name}!", "Sharp counter. Your move.", "Too slow!"], win: ["Respect, {name}. You beat me. 🏆"], lose: ["Nothing happened. I won."], draw: ["A fair duel."] } },
+      { id: "kawaki", name: "Kawaki", tag: "Boruto", svg: makeChibiSvg("#fef2f2", "#0f172a", "spiky", "#fde68a", "#334155", "#111827", `<path d="M26 24 L38 24" stroke="#facc15" stroke-width="2.5"/><path d="M22 43 v4" stroke="#ef4444" stroke-width="1.5"/>`), lines: { start: ["Tch. Let's get this over with, {name}."], good: ["Not bad… you're actually sharp."], check: ["Check?! Don't get cocky, {name}!"], capture: ["Tch… my piece!"], bad: ["Careless! I'll crush that opening!"], warn: ["Too slow."], aiMove: ["Caught you! Karma strike!", "Gotcha! Don't blink, {name}!", "Right where I wanted you.", "Your turn — try to keep up!"], win: ["Hmph… you actually beat me, {name}. 🏆"], lose: ["Told you. Too easy."], draw: ["A draw. Whatever."] } },
+      { id: "sarada", name: "Sarada", tag: "Boruto", svg: makeChibiSvg("#fef2f2", "#0f172a", "bob", "#fde68a", "#ef4444", "#dc2626", `<rect x="21" y="36" width="9" height="6" rx="1.5" fill="none" stroke="#dc2626" stroke-width="1.6"/><rect x="34" y="36" width="9" height="6" rx="1.5" fill="none" stroke="#dc2626" stroke-width="1.6"/><path d="M30 39 h4" stroke="#dc2626" stroke-width="1.4"/>`), lines: { start: ["I'm going to be Hokage — so I won't lose, {name}!"], good: ["Great move! I read that with my Sharingan."], check: ["Check! Nice tactical eye, {name}!"], capture: ["Shannaro! Nice capture!"], bad: ["You left that square wide open, {name}!"], warn: ["Think carefully before you move."], aiMove: ["Shannaro! Caught you, {name}!", "Sharingan saw that coming!", "Gotcha! Clean tactic!", "Your turn — show me your best!"], win: ["Amazing! You're Hokage-level, {name}! 🏆"], lose: ["Yes! Future Hokage wins!"], draw: ["A fair draw! Good match!"] } },
+      { id: "mitsuki", name: "Mitsuki", tag: "Boruto", svg: makeChibiSvg("#f0f9ff", "#bae6fd", "wild", "#fef3c7", "#eab308", "#0ea5e9"), lines: { start: ["Interesting… let's play, {name}."], good: ["You remind me of Boruto. Nice move!"], check: ["Oh? Check already? Impressive."], capture: ["Swift capture, {name}."], bad: ["That piece looks lonely and unprotected."], warn: ["Stay calm — I'm watching closely."], aiMove: ["Caught you! Sage strike!", "Gotcha! Smooth as a snake!", "Aha, I saw that path!", "Your move, {name}."], win: ["You're my sun today, {name}! You won! 🏆"], lose: ["I won. That was fun!"], draw: ["A peaceful draw."] } },
+      { id: "momoshiki", name: "Momoshiki", tag: "Otsutsuki", svg: makeChibiSvg("#faf5ff", "#f8fafc", "long", "#f8fafc", "#c084fc", "#4c1d95", `<path d="M20 22 L16 10 L26 20 Z M44 22 L48 10 L38 20 Z" fill="#e2e8f0"/>`), lines: { start: ["Bow down, inferior creature {name}. Let's play."], good: ["Hmph… a slightly amusing move."], check: ["Check?! How dare you threaten an Otsutsuki!"], capture: ["You absorbed my piece?! Insolent!"], bad: ["Pathetic! I see your future defeat, {name}!"], warn: ["Struggling already? Watch this."], aiMove: ["Caught you, mortal! My Rinnegan saw it!", "Absorbed your strategy! Gotcha!", "Futile resistance, {name}!", "Your turn — amuse me!"], win: ["Impossible! Defeated by a mere human?! 🏆"], lose: ["As expected. Otsutsuki supremacy."], draw: ["A stalemate? Annoying!"] } },
+      { id: "kaguya", name: "Kaguya", tag: "Otsutsuki", svg: makeChibiSvg("#fdf4ff", "#f8fafc", "long", "#f8fafc", "#d8b4fe", "#312e81", `<path d="M21 20 L18 9 L27 19 Z M43 20 L46 9 L37 19 Z" fill="#cbd5e1"/><circle cx="32" cy="27" r="2.2" fill="#ef4444"/>`), lines: { start: ["All chakra belongs to me… begin, {name}."], good: ["You show surprising resolve, {name}."], check: ["Check? A bold strike against a goddess."], capture: ["My piece returns to the void."], bad: ["Your defense is fragile, {name}."], warn: ["Dimensions shift around you."], aiMove: ["Caught you! Amenominaka shift!", "No escape from this square, {name}.", "Gotcha! All-Killing Ash move!", "Your turn, child."], win: ["You have sealed my victory… well played, {name}. 🏆"], lose: ["Everything returns to me."], draw: ["A quiet balance. Draw."] } },
+      { id: "isshiki", name: "Isshiki", tag: "Otsutsuki", svg: makeChibiSvg("#fff7ed", "#0f172a", "short", "#f8fafc", "#f59e0b", "#7c2d12", `<path d="M40 22 L46 10 L36 20 Z" fill="#cbd5e1"/>`), lines: { start: ["Don't waste my time, {name}. Move."], good: ["Hmm. Decent calculation."], check: ["Check? Interesting…"], capture: ["Tch. Careless of me."], bad: ["You're already losing, {name}."], warn: ["Too predictable."], aiMove: ["Shrunk your chances — caught you!", "Gotcha! Daikokuten strike!", "Right on target, {name}.", "Your move. Try harder."], win: ["Impressive… you actually beat me, {name}. 🏆"], lose: ["Completely outmatched."], draw: ["A draw. Uninteresting."] } },
+      { id: "kinshiki", name: "Kinshiki", tag: "Otsutsuki", svg: makeChibiSvg("#f1f5f9", "#e2e8f0", "spiky", "#e2e8f0", "#a78bfa", "#334155", `<path d="M18 22 L12 10 L24 20 Z M46 22 L52 10 L40 20 Z" fill="#cbd5e1"/>`), lines: { start: ["I will crush your defenses, {name}!"], good: ["A strong blow!"], check: ["Check! Bold strike!"], capture: ["Ugh, heavy hit!"], bad: ["I see a massive opening!"], warn: ["Brace yourself!"], aiMove: ["Caught you! Crimson blade move!", "Gotcha, {name}! Heavy counter!", "Smashing through!", "Your turn!"], win: ["You have true warrior strength, {name}! 🏆"], lose: ["Overwhelmed! Good match."], draw: ["A clash of equals!"] } },
+      { id: "toneri", name: "Toneri", tag: "Otsutsuki", svg: makeChibiSvg("#ecfeff", "#e2e8f0", "short", "#f8fafc", "#38bdf8", "#0f766e"), lines: { start: ["The moon watches our match, {name}."], good: ["Graceful and sharp, {name}."], check: ["Check! Tenseigan didn't catch that!"], capture: ["Clean play."], bad: ["A shadow falls over that piece."], warn: ["Watch the moonlight."], aiMove: ["Caught you! Tenseigan strike!", "Gotcha, {name}! Silent move!", "Just as written on the moon.", "Your turn."], win: ["You shine brighter than the moon, {name}! 🏆"], lose: ["The moon prevails."], draw: ["A serene draw."] } },
+      { id: "hagoromo", name: "Hagoromo", tag: "Otsutsuki", svg: makeChibiSvg("#fefce8", "#f8fafc", "wild", "#fde68a", "#c084fc", "#f8fafc", `<path d="M22 21 L18 11 L27 20 Z M42 21 L46 11 L37 20 Z" fill="#e2e8f0"/><circle cx="32" cy="28" r="2" fill="#ef4444"/>`), lines: { start: ["Peace and wisdom, {name}. Let us play."], good: ["A wise move, {name}."], check: ["Check! You wield power well."], capture: ["Thoughtful exchange."], bad: ["Be mindful of harmony on the board."], warn: ["Look beyond the immediate move."], aiMove: ["Caught you — Six Paths foresight!", "Gotcha! Balance shifts.", "A gentle counterattack, {name}.", "Your move, young ninja."], win: ["True wisdom! You defeated the Sage, {name}! 🏆"], lose: ["Experience guides the board."], draw: ["Perfect harmony. A draw."] } },
+      { id: "gojo", name: "Gojo", tag: "Jujutsu Kaisen", svg: makeChibiSvg("#f0f9ff", "#e2e8f0", "spiky", "#fef3c7", "#38bdf8", "#0f172a", `<rect x="19" y="34" width="26" height="6" rx="2" fill="#0f172a"/>`), lines: { start: ["Relax, {name} — I'm the strongest! Let's play."], good: ["Ooh, clean! Might have to try a little."], check: ["Whoa, check? Cute!"], capture: ["Nice! You broke through Infinity!"], bad: ["Uh-oh, wide open, {name}!"], warn: ["Hmm, I'll let you try that."], aiMove: ["Caught you! Hollow Purple move!", "Gotcha! Too easy for me!", "Yo {name}, didn't see that one?", "Your move — don't worry, I'm nice!"], win: ["Whoa! You actually beat me, {name}! 🏆"], lose: ["Nah, I'd win. Rematch?"], draw: ["A tie! Fun game!"] } },
+      { id: "tanjiro", name: "Tanjiro", tag: "Demon Slayer", svg: makeChibiSvg("#ecfdf5", "#7f1d1d", "wild", "#fde68a", "#991b1b", "#059669"), lines: { start: ["Let's have a fair and focused match, {name}!"], good: ["Great move! I can smell your focus!"], check: ["Check! Amazing timing, {name}!"], capture: ["Clean strike!"], bad: ["Careful, {name}! I spotted an opening!"], warn: ["Stay calm and breathe!"], aiMove: ["Gotcha! Water Breathing move!", "Caught you! Opening thread spotted!", "Nice try — watch this counter!", "Your turn, {name}!"], win: ["You won brilliantly, {name}! 🏆"], lose: ["Good match! Keep trying!"], draw: ["A tie! You fought well!"] } },
+      { id: "levi", name: "Levi", tag: "Attack on Titan", svg: makeChibiSvg("#f1f5f9", "#1e293b", "bob", "#fef3c7", "#475569", "#334155"), lines: { start: ["Keep the board clean, {name}. Let's begin."], good: ["Decent move. Not sloppy."], check: ["Tch. Check. Stay sharp."], capture: ["Clean capture."], bad: ["Sloppy. You left a piece hanging."], warn: ["Think before you move."], aiMove: ["Caught you. Clean cut.", "Gotcha! That was sloppy.", "Move faster, {name}.", "Right where I wanted you."], win: ["Good job, brat. You won. 🏆"], lose: ["As expected. Try again."], draw: ["A tie. Acceptable."] } },
+      { id: "deku", name: "Deku", tag: "My Hero", svg: makeChibiSvg("#f0fdf4", "#158034", "wild", "#fde68a", "#16a34a", "#0f766e"), lines: { start: ["Plus Ultra! Let's do our best, {name}!"], good: ["Awesome move! Taking notes!"], check: ["Whoa, check! Full Cowling needed!"], capture: ["Smart tactic, {name}!"], bad: ["Oh, be careful of that square!"], warn: ["I'm analyzing the board…"], aiMove: ["Smash! Caught you, {name}!", "Gotcha! My notebook paid off!", "How about that move?", "Your turn — go beyond!"], win: ["You're a true hero, {name}! 🏆"], lose: ["Plus Ultra! Good game, {name}!"], draw: ["A tie! That was thrilling!"] } },
+      { id: "light", name: "Light", tag: "Death Note", svg: makeChibiSvg("#fefce8", "#92400e", "short", "#fef3c7", "#78350f", "#334155"), lines: { start: ["Interesting… let's see how clever you are, {name}."], good: ["Impressive calculation."], check: ["Check? You're sharper than I thought."], capture: ["A clever trap."], bad: ["A fatal miscalculation, {name}."], warn: ["Just according to plan…"], aiMove: ["Caught you! Just as planned.", "Gotcha! I've already solved it.", "I take a piece… and move it!", "Your move, {name}. Think carefully."], win: ["Impossible… you outsmarted me! 🏆"], lose: ["I win. Everything went as planned."], draw: ["A tie between equals."] } }
+    ];
+
+    // Merge extra 20 characters into CHIBI_OPPONENTS (total = 24: 15 Naruto/Boruto + 9 other anime)
+    EXTRA_ROSTER.forEach((ch) => {
+      if (!CHIBI_OPPONENTS.some((x) => x.id === ch.id)) {
+        CHIBI_OPPONENTS.push(ch);
+      }
+    });
+
+    // Global pool of fresh, varied Chess AI response lines so it never repeats back-to-back
+    const GENERIC_AI_BANTER = [
+      "Caught you! Didn't see that one, did you?",
+      "Gotcha, {name}! My piece just landed there!",
+      "Surprise! How are you going to handle that?",
+      "Aha! I spotted that opening a turn ago!",
+      "Sneaky move, right? Your turn, {name}!",
+      "Watch out — I'm building a trap!",
+      "Boom! Pressure's on you now, {name}!",
+      "Did I just steal your best square? Maybe!",
+      "Whoa, this board is heating up!",
+      "Check your corners, {name} — I'm coming!",
+      "Counterattack! Let's see your reply!",
+      "Nice try, but I had a backup plan!"
+    ];
+    let lastAiMsg = "";
+
+    function pickFreshAiMessage(opp) {
+      const user = getCurrentUser();
+      const name = user ? user.name : "friend";
+      const pool = [...((opp.lines && opp.lines.aiMove) || []), ...GENERIC_AI_BANTER];
+      let candidate = pool[Math.floor(Math.random() * pool.length)];
+      let tries = 0;
+      while (candidate === lastAiMsg && tries < 8) {
+        candidate = pool[Math.floor(Math.random() * pool.length)];
+        tries++;
+      }
+      lastAiMsg = candidate;
+      return candidate.replace(/\{name\}/g, name);
+    }
+
+    // Hook runChessAi so EVERY opponent move shows a NEW varied message!
+    const origRunChessAiV5 = runChessAi;
+    runChessAi = function() {
+      const prevTurn = chessTurn;
+      origRunChessAiV5();
+      if (!chessGameOver && chessTurn === "w" && prevTurn === "b") {
+        const opp = getOppById(selectedChessOppId);
+        const text = pickFreshAiMessage(opp);
+        const avatarEl = document.getElementById("chessCoachAvatar");
+        const speechEl = document.getElementById("chessCoachSpeech");
+        const nameEl = document.getElementById("chessCoachName");
+        const textEl = document.getElementById("chessCoachText");
+        applyCoachProfile(avatarEl, nameEl, opp);
+        if (textEl) textEl.textContent = text;
+        if (speechEl) {
+          speechEl.classList.remove("tone-good", "tone-warn", "tone-bad");
+          speechEl.classList.add("tone-warn");
+        }
+        if (avatarEl) {
+          avatarEl.classList.remove("pop");
+          void avatarEl.offsetWidth;
+          avatarEl.classList.add("pop");
+        }
+      }
+    };
+
+    // Re-render opponent pickers with all 24 anime characters
+    renderOpponentPickers();
+
+    // ---------------------------------------------------------
+    // Character App Guide / Welcome Tour (Shows on app open!)
+    // ---------------------------------------------------------
+    const TOUR_STEPS = [
+      { speakerId: "naruto", text: "Yo! Welcome to Ignitly! Believe it! I'm here to show you how this awesome habit & game app works in 10 seconds!" },
+      { speakerId: "sakura", text: "🎯 First up: the Today tab! Add your daily habits, pick repeat days, and check them off to earn +10 XP and build your flame streak!" },
+      { speakerId: "kakashi", text: "⚔️ Need extra XP? Head to Quests for daily bonus challenges and climb from Bronze to Diamond League." },
+      { speakerId: "sasuke", text: "🎮 Want to battle? Open the Games tab to play Chess, Tic-Tac-Toe, and Memory against 31 anime characters — Naruto, Boruto, the Otsutsuki clan, and anime legends like Luffy and Gojo!" },
+      { speakerId: "naruto", text: "🛍️ Spend your XP in the Shop for Streak Freezes and Midnight Neon Dark Mode. Ready to light your streak? Let's go!" }
+    ];
+
+    let tourStepIdx = 0;
+    const tourModal = document.getElementById("tourModal");
+    const tourAvatarWrap = document.getElementById("tourAvatarWrap");
+    const tourSpeakerName = document.getElementById("tourSpeakerName");
+    const tourBubble = document.getElementById("tourBubble");
+    const tourDots = document.getElementById("tourDots");
+    const tourPrevBtn = document.getElementById("tourPrevBtn");
+    const tourNextBtn = document.getElementById("tourNextBtn");
+    const tourSkipBtn = document.getElementById("tourSkipBtn");
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourStepIdx];
+      const opp = getOppById(step.speakerId);
+      if (tourAvatarWrap) tourAvatarWrap.innerHTML = opp.svg;
+      if (tourSpeakerName) tourSpeakerName.textContent = opp.name;
+      if (tourBubble) tourBubble.textContent = step.text;
+      if (tourDots) {
+        tourDots.innerHTML = TOUR_STEPS.map((_, i) =>
+          `<span class="tour-dot${i === tourStepIdx ? " active" : ""}"></span>`
+        ).join("");
+      }
+      if (tourPrevBtn) tourPrevBtn.disabled = tourStepIdx === 0;
+      if (tourNextBtn) tourNextBtn.textContent = tourStepIdx === TOUR_STEPS.length - 1 ? "Let's Go! 🔥" : "Next →";
+    }
+
+    function openTour(startAtZero = true) {
+      if (startAtZero) tourStepIdx = 0;
+      renderTourStep();
+      if (tourModal) tourModal.classList.remove("hidden");
+    }
+
+    function closeTour() {
+      if (tourModal) tourModal.classList.add("hidden");
+      try { localStorage.setItem("ignitly_tour_seen_v1", "1"); } catch (e) {}
+    }
+
+    if (tourPrevBtn) tourPrevBtn.addEventListener("click", () => { if (tourStepIdx > 0) { tourStepIdx--; renderTourStep(); } });
+    if (tourNextBtn) tourNextBtn.addEventListener("click", () => {
+      if (tourStepIdx < TOUR_STEPS.length - 1) { tourStepIdx++; renderTourStep(); }
+      else closeTour();
+    });
+    if (tourSkipBtn) tourSkipBtn.addEventListener("click", closeTour);
+    if (tourModal) tourModal.addEventListener("click", (e) => { if (e.target === tourModal) closeTour(); });
+
+    const openTourIntroBtn = document.getElementById("openTourIntroBtn");
+    const openTourDashBtn = document.getElementById("openTourDashBtn");
+    if (openTourIntroBtn) openTourIntroBtn.addEventListener("click", () => openTour(true));
+    if (openTourDashBtn) openTourDashBtn.addEventListener("click", () => openTour(true));
+
+    // Automatically show the character welcome guide on first app open!
+    try {
+      if (!localStorage.getItem("ignitly_tour_seen_v1")) {
+        setTimeout(() => openTour(true), 450);
+      }
+    } catch (e) {}
+
+
   </script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch((err) => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
           console.error("Service worker registration failed:", err);
         });
       });
