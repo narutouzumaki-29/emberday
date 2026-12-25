@@ -2436,8 +2436,9 @@
     }
     .chibi-card svg {
       width: 42px;
-      height: 42px;
+      height: 48px;
       display: block;
+      border-radius: 10px;
     }
     .chibi-card-name {
       font-size: 0.72rem;
@@ -2496,65 +2497,75 @@
 
     .tour-backdrop {
       position: fixed;
-      inset: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 9950;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(5px);
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
-      animation: springCardIn 0.24s ease both;
+      padding: 14px 16px 18px;
+      pointer-events: none;
+      animation: springCardIn 0.28s ease both;
     }
     .tour-card {
       width: 100%;
-      max-width: 410px;
+      max-width: 640px;
       background: var(--card);
       border: 2.5px solid var(--brand);
-      border-radius: 24px;
-      padding: 22px 20px 18px;
-      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.3);
-      text-align: center;
+      border-radius: 22px;
+      padding: 16px 18px 14px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.16), 0 4px 0 var(--brand-dark);
+      text-align: left;
       position: relative;
+      pointer-events: auto;
+    }
+    .tour-top-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
     }
     .tour-avatar-wrap {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 10px;
-      border-radius: 22px;
-      border: 3px solid var(--brand);
+      width: 74px;
+      height: 86px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      border: 2.5px solid var(--brand);
       background: var(--brand-soft);
-      padding: 4px;
-      box-shadow: 0 8px 18px rgba(88, 204, 2, 0.22);
-      animation: floatY 2.8s ease-in-out infinite;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(88, 204, 2, 0.18);
     }
     .tour-avatar-wrap svg {
       width: 100%;
       height: 100%;
       display: block;
     }
+    .tour-text-col {
+      flex: 1;
+      min-width: 0;
+    }
     .tour-speaker-name {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-dark);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .tour-bubble {
       background: var(--surface);
       border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      font-size: 0.94rem;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
-      line-height: 1.45;
-      min-height: 84px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
+      line-height: 1.42;
+      position: relative;
     }
     .tour-dots {
       display: flex;
@@ -3086,9 +3097,13 @@
   <!-- Character App Guide / Welcome Tour Modal -->
   <div id="tourModal" class="tour-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tourSpeakerName">
     <div class="tour-card">
-      <div id="tourAvatarWrap" class="tour-avatar-wrap"></div>
-      <div id="tourSpeakerName" class="tour-speaker-name">Naruto</div>
-      <div id="tourBubble" class="tour-bubble">Loading...</div>
+      <div class="tour-top-row">
+        <div id="tourAvatarWrap" class="tour-avatar-wrap"></div>
+        <div class="tour-text-col">
+          <div id="tourSpeakerName" class="tour-speaker-name">Naruto</div>
+          <div id="tourBubble" class="tour-bubble">Loading...</div>
+        </div>
+      </div>
       <div id="tourDots" class="tour-dots"></div>
       <div class="tour-actions">
         <button id="tourSkipBtn" type="button" class="btn btn-ghost" style="padding:9px 12px; font-size:0.82rem;">Skip</button>
@@ -5296,13 +5311,34 @@
 
     let chessIsFullscreen = false;
 
+    let chessFsPlaceholder = null;
+
     function toggleChessFullscreen(forceState) {
       chessIsFullscreen = typeof forceState === "boolean" ? forceState : !chessIsFullscreen;
-      gameChessBox.classList.toggle("chess-fs-active", chessIsFullscreen);
+      if (chessIsFullscreen) {
+        if (!chessFsPlaceholder) {
+          chessFsPlaceholder = document.createComment("chess-fs-placeholder");
+          gameChessBox.parentNode.insertBefore(chessFsPlaceholder, gameChessBox);
+        }
+        document.body.appendChild(gameChessBox);
+        gameChessBox.classList.add("chess-fs-active");
+        document.body.style.overflow = "hidden";
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else {
+        gameChessBox.classList.remove("chess-fs-active");
+        if (chessFsPlaceholder && chessFsPlaceholder.parentNode) {
+          chessFsPlaceholder.parentNode.insertBefore(gameChessBox, chessFsPlaceholder);
+        }
+        document.body.style.overflow = "";
+        if (document.exitFullscreen && document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
       if (chessFsBtn) {
         chessFsBtn.textContent = chessIsFullscreen ? "✕ Exit Full Screen" : "⛶ Full Screen";
       }
-      document.body.style.overflow = chessIsFullscreen ? "hidden" : "";
     }
 
     if (chessFsBtn) {
@@ -5704,15 +5740,15 @@
     // =========================================
     function makeChibiSvg(bg, hair, hairStyle, skin, eyeColor, outfit, extra = "") {
       const hairs = {
-        spiky: `<path d="M12 29 L16 11 L24 20 L32 7 L40 20 L48 11 L52 29 L48 35 L16 35 Z" fill="${hair}"/>`,
-        wild: `<path d="M10 30 L14 14 L22 19 L27 7 L34 15 L41 6 L46 18 L54 14 L52 33 L12 33 Z" fill="${hair}"/>`,
-        bob: `<path d="M13 34 Q13 9 32 9 Q51 9 51 34 L51 43 L44 38 L44 26 Q32 21 20 26 L20 38 L13 43 Z" fill="${hair}"/>`,
-        long: `<path d="M12 36 Q12 8 32 8 Q52 8 52 36 L54 52 L44 48 L44 26 Q32 20 20 26 L20 48 L10 52 Z" fill="${hair}"/>`,
-        short: `<path d="M15 31 Q15 11 32 11 Q49 11 49 31 L46 34 L43 26 Q32 22 21 26 L18 34 Z" fill="${hair}"/>`,
-        ponytail: `<path d="M15 30 Q15 10 32 10 Q49 10 49 30 L45 34 L42 25 Q32 21 22 25 L19 34 Z" fill="${hair}"/><path d="M24 12 L18 4 L30 9 Z" fill="${hair}"/>`,
-        hat: `<path d="M15 31 Q15 12 32 12 Q49 12 49 31 Z" fill="${hair}"/><ellipse cx="32" cy="19" rx="23" ry="6" fill="#f59e0b"/><path d="M19 19 Q32 7 45 19 Z" fill="#fbbf24"/><rect x="19" y="16" width="26" height="3.5" fill="#dc2626"/>`
+        spiky: `<path d="M16 32 L13 15 L23 20 L28 6 L34 17 L41 5 L44 19 L52 14 L48 32 Z" fill="${hair}"/>`,
+        wild: `<path d="M12 36 L11 17 L20 20 L25 6 L32 16 L39 5 L45 17 L53 13 L52 35 L46 30 L18 30 Z" fill="${hair}"/>`,
+        bob: `<path d="M15 40 Q14 10 32 10 Q50 10 49 40 L45 36 L44 25 Q32 20 20 25 L19 36 Z" fill="${hair}"/>`,
+        long: `<path d="M14 54 Q13 9 32 9 Q51 9 50 54 L44 50 L44 25 Q32 19 20 25 L20 50 Z" fill="${hair}"/>`,
+        short: `<path d="M18 32 Q18 11 32 11 Q46 11 46 32 L43 26 Q32 20 21 26 Z" fill="${hair}"/>`,
+        ponytail: `<path d="M18 32 Q18 11 32 11 Q46 11 46 32 L43 25 Q32 20 21 25 Z" fill="${hair}"/><path d="M22 14 L12 8 L25 18 Z" fill="${hair}"/>`,
+        hat: `<path d="M18 32 Q18 12 32 12 Q46 12 46 32 Z" fill="${hair}"/><ellipse cx="32" cy="19" rx="22" ry="5.5" fill="#f59e0b"/><path d="M20 19 Q32 8 44 19 Z" fill="#fbbf24"/><rect x="20" y="16" width="24" height="3.2" fill="#dc2626"/>`
       };
-      return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="${bg}"/>${hairs[hairStyle] || hairs.spiky}<circle cx="32" cy="40" r="14" fill="${skin}"/><circle cx="26" cy="39" r="2.6" fill="${eyeColor}"/><circle cx="38" cy="39" r="2.6" fill="${eyeColor}"/><circle cx="26.8" cy="38.2" r="0.9" fill="#fff"/><circle cx="38.8" cy="38.2" r="0.9" fill="#fff"/><path d="M27.5 46 Q32 50 36.5 46" stroke="#334155" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M19 56 Q32 50 45 56 L47 62 L17 62 Z" fill="${outfit}"/>${extra}</svg>`;
+      return `<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="72" rx="14" fill="${bg}"/><path d="M26 44 h12 v11 h-12 Z" fill="${skin}"/><path d="M10 72 L16 54 Q32 48 48 54 L54 72 Z" fill="${outfit}"/><path d="M22 53 L32 61 L42 53" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.8"/>${hairs[hairStyle] || hairs.spiky}<path d="M20 28 Q20 20 32 20 Q44 20 44 28 L43 38 Q40 46 32 48 Q24 46 21 38 Z" fill="${skin}"/><path d="M22 30 Q26 28 29 30 M35 30 Q38 28 42 30" stroke="#1e293b" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="34" rx="2.8" ry="1.9" fill="#ffffff"/><ellipse cx="38" cy="34" rx="2.8" ry="1.9" fill="#ffffff"/><circle cx="26" cy="34" r="1.5" fill="${eyeColor}"/><circle cx="38" cy="34" r="1.5" fill="${eyeColor}"/><path d="M32 36 L31 40 L33 40" stroke="rgba(15,23,42,0.25)" stroke-width="1.1" fill="none"/><path d="M28 43 Q32 45 36 43" stroke="#334155" stroke-width="1.5" fill="none" stroke-linecap="round"/>${extra}</svg>`;
     }
 
     const EXTRA_ROSTER = [

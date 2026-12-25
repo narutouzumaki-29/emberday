@@ -1,5 +1,5 @@
 /* © 2026 Ignitly. All rights reserved. */
-const CACHE_NAME = "ignitly-v3";
+const CACHE_NAME = "ignitly-v5";
 const ASSETS = [
   "./",
   "./index.html",
