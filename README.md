@@ -1,6 +1,6 @@
 # Ignitly — Daily Habit & Streak Tracker
 
-**[Launch Ignitly](https://narutouzumaki-29.github.io/emberday/)**
+**[Launch Ignitly](https://narutouzumaki-29.github.io/ignitly/)**
 
 Ignitly is a gamified, PWA-enabled daily habit tracker designed to turn small daily sparks into unstoppable streaks.
 
@@ -12,7 +12,7 @@ Ignitly is a gamified, PWA-enabled daily habit tracker designed to turn small da
 - **Installable Mobile App (PWA):** Works offline and installs directly on Android and iOS home screens via `manifest.json`, `sw.js`, `icon-192.png`, and `icon-512.png`.
 
 ## Live Demo
-Open **https://narutouzumaki-29.github.io/emberday/** in Chrome (Android) or Safari (iPhone) and tap **Add to Home Screen** to install Ignitly as a standalone app.
+Open **https://narutouzumaki-29.github.io/ignitly/** in Chrome (Android) or Safari (iPhone) and tap **Add to Home Screen** to install Ignitly as a standalone app.
 
 ---
 © 2026 Ignitly. All rights reserved.
